@@ -226,19 +226,19 @@
 **Obiectiv:** vizualizare centralizată a flotei, exporturi PDF.
 
 ### Backend
-- [ ] Endpoint `GET /dashboard/stats` — KPI-uri: vehicule active, documente expirate, costuri luna curentă, incidente deschise
-- [ ] Endpoint `GET /reports/vehicles/{id}` — raport complet vehicul
-- [ ] Serviciu PDF (WeasyPrint sau ReportLab) — generare ca fișier descărcabil
-- [ ] Endpoint `GET /reports/fleet` — raport flotă companie, perioadă selectabilă
-- [ ] Export CSV pentru alimentări și costuri
+- [x] Endpoint `GET /dashboard/stats` — KPI-uri: vehicule active, documente expirate, costuri luna curentă, incidente deschise
+- [x] Endpoint `GET /reports/vehicles/{id}` — raport complet vehicul
+- [x] Serviciu PDF (WeasyPrint sau ReportLab) — generare ca fișier descărcabil
+- [x] Endpoint `GET /reports/fleet` — raport flotă companie, perioadă selectabilă
+- [x] Export CSV pentru alimentări și costuri
 
 ### Frontend
-- [ ] Dashboard `/dashboard` cu carduri KPI
-- [ ] Grafice: costuri per lună, distribuție pe vehicule
-- [ ] Buton "Descarcă raport PDF" în pagina vehiculului
-- [ ] Pagină `/dashboard/reports` cu filtre perioadă
+- [x] Dashboard `/dashboard` cu carduri KPI
+- [x] Grafice: costuri per lună, distribuție pe vehicule
+- [x] Buton "Descarcă raport PDF" în pagina vehiculului
+- [x] Pagină `/dashboard/reports` cu filtre perioadă
 
-**Criteriu de done:** un manager poate genera și descărca un raport PDF complet pentru orice vehicul.
+**Criteriu de done:** un manager poate genera și descărca un raport PDF complet pentru orice vehicul. ✅
 
 ---
 
@@ -332,7 +332,7 @@
 | 5 | Alimentări & Consum | 1 săpt. | `[x]` |
 | 6 | Revizii & Mentenanță | 1 săpt. | `[x]` |
 | 7 | Incidente | 1 săpt. | `[x]` |
-| 8 | Dashboard & Rapoarte PDF | 1 săpt. | `[ ]` |
+| 8 | Dashboard & Rapoarte PDF | 1 săpt. | `[x]` |
 | 9 | Securitate & Calitate | 1 săpt. | `[ ]` |
 | 10 | Deployment & CI/CD | 1 săpt. | `[ ]` |
 | 11 | SaaS & Abonamente | 2 săpt. | `[ ]` |
