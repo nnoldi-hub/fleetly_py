@@ -8,6 +8,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { LicenseBadge } from "@/components/ui/license-badge";
 import { ApiError } from "@/lib/api-client";
 import type { Driver } from "@/lib/types/driver";
+import { DocumentsSection } from "@/components/documents/documents-section";
 
 export default function DriverDetailPage() {
   const params = useParams();
@@ -128,6 +129,8 @@ export default function DriverDetailPage() {
           </div>
         </dl>
       </div>
+
+      <DocumentsSection entityType="driver" entityId={driver.id} />
     </div>
   );
 }

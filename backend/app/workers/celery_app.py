@@ -15,5 +15,14 @@ celery_app.conf.update(
     result_serializer="json",
     timezone="Europe/Bucharest",
     enable_utc=True,
-    beat_schedule={},
+    beat_schedule={
+        "check-document-expiries-daily": {
+            "task": "check_document_expiries",
+            "schedule": 86400,  # 24h
+        },
+        "check-license-expiries-daily": {
+            "task": "check_license_expiries",
+            "schedule": 86400,
+        },
+    },
 )

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useAuth } from "@/hooks/use-auth";
+import { NotificationBell } from "@/components/ui/notification-bell";
 
 const navItems = [
   {
@@ -62,14 +63,17 @@ export function Sidebar() {
 
   return (
     <aside className="flex flex-col w-64 min-h-screen bg-gray-900 text-white shrink-0">
-      {/* Logo */}
-      <div className="px-6 py-5 border-b border-gray-700">
-        <span className="text-xl font-bold tracking-tight">Fleetly</span>
-        {company && (
-          <p className="text-xs text-gray-400 mt-0.5 truncate" title={company.name}>
-            {company.name}
-          </p>
-        )}
+      {/* Logo + clopoțel */}
+      <div className="px-6 py-5 border-b border-gray-700 flex items-center justify-between">
+        <div>
+          <span className="text-xl font-bold tracking-tight">Fleetly</span>
+          {company && (
+            <p className="text-xs text-gray-400 mt-0.5 truncate" title={company.name}>
+              {company.name}
+            </p>
+          )}
+        </div>
+        <NotificationBell />
       </div>
 
       {/* Navigație */}

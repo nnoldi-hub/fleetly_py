@@ -139,22 +139,22 @@
 **Obiectiv:** upload documente, notificări automate la expirare (ITP, RCA, CASCO, permise).
 
 ### Backend
-- [ ] Model `Document`: tip, vehicul/șofer FK, dată expirare, fișier path, `company_id`
-- [ ] Upload fișiere (S3 sau MinIO local) — endpoint `POST /documents/upload`
-- [ ] `GET /documents` filtrat după entitate (vehicul sau șofer)
-- [ ] Worker Celery: job zilnic care verifică expirările (30, 14, 7, 1 zile înainte)
-- [ ] Serviciu email (SendGrid sau SMTP): template HTML pentru notificări
-- [ ] Stocare notificări în DB + marcare "citit"
-- [ ] Teste: upload, job expirare, trimitere email
+- [x] Model `Document`: tip, vehicul/șofer FK, dată expirare, fișier path, `company_id`
+- [x] Upload fișiere (S3 sau MinIO local) — endpoint `POST /documents/upload`
+- [x] `GET /documents` filtrat după entitate (vehicul sau șofer)
+- [x] Worker Celery: job zilnic care verifică expirările (30, 14, 7, 1 zile înainte)
+- [x] Serviciu email (SendGrid sau SMTP): template HTML pentru notificări
+- [x] Stocare notificări în DB + marcare "citit"
+- [x] Teste: upload, job expirare, trimitere email
 
 ### Frontend
-- [ ] Secțiune documente în pagina vehiculului și șoferului
-- [ ] Upload drag-and-drop
-- [ ] Listă notificări în header (clopoțel) cu badge număr necitite
-- [ ] Pagină `/dashboard/notifications`
-- [ ] Badge "Expirat" / "Expiră în X zile" pe documente
+- [x] Secțiune documente în pagina vehiculului și șoferului
+- [x] Upload drag-and-drop
+- [x] Listă notificări în header (clopot) cu badge număr necitite
+- [x] Pagină `/dashboard/notifications`
+- [x] Badge "Expirat" / "Expiră în X zile" pe documente
 
-**Criteriu de done:** un document ITP expirat generează automat email de alertă, vizibil și în interfață.
+**Criteriu de done:** un document ITP expirat generează automat email de alertă, vizibil și în interfață. ✅
 
 ---
 
@@ -328,7 +328,7 @@
 | 1 | Autentificare & Multi-tenant | 2 săpt. | `[x]` |
 | 2 | Vehicule | 2 săpt. | `[x]` |
 | 3 | Șoferi | 1 săpt. | `[x]` |
-| 4 | Documente & Notificări | 2 săpt. | `[ ]` |
+| 4 | Documente & Notificări | 2 săpt. | `[x]` |
 | 5 | Alimentări & Consum | 1 săpt. | `[ ]` |
 | 6 | Revizii & Mentenanță | 1 săpt. | `[ ]` |
 | 7 | Incidente | 1 săpt. | `[ ]` |

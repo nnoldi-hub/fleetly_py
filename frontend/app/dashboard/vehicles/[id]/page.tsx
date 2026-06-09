@@ -8,6 +8,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { FUEL_LABELS, type Vehicle } from "@/lib/types/vehicle";
 import { ApiError } from "@/lib/api-client";
+import { DocumentsSection } from "@/components/documents/documents-section";
 
 export default function VehicleDetailPage() {
   const params = useParams();
@@ -142,8 +143,8 @@ export default function VehicleDetailPage() {
       </div>
 
       {/* Secțiuni viitoare */}
-      <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
-        {["Documente", "Alimentări", "Revizii"].map((section) => (
+      <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {["Alimentări", "Revizii"].map((section) => (
           <div
             key={section}
             className="bg-white rounded-xl border border-gray-200 p-4 text-center text-sm text-gray-400 shadow-sm"
@@ -152,6 +153,8 @@ export default function VehicleDetailPage() {
           </div>
         ))}
       </div>
+
+      <DocumentsSection entityType="vehicle" entityId={vehicle.id} />
     </div>
   );
 }
