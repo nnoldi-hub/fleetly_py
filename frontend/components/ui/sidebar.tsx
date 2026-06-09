@@ -19,7 +19,27 @@ const navItems = [
       </svg>
     ),
   },
-  // Etapa 2+: Vehicule, Șoferi, Documente, etc.
+  {
+    href: "/dashboard/vehicles",
+    label: "Vehicule",
+    icon: (
+      <svg className="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth={2}
+          d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"
+        />
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth={2}
+          d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10l2 0m8 0H9m4 0h2m4 0h2v-6a2 2 0 00-2-2h-2.5"
+        />
+      </svg>
+    ),
+  },
+  // Etapa 3+: Șoferi, Documente, etc.
 ];
 
 export function Sidebar() {

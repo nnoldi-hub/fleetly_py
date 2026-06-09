@@ -91,24 +91,24 @@
 **Obiectiv:** CRUD complet pentru vehicule, vizibil în UI.
 
 ### Backend
-- [ ] Model `Vehicle`: număr înmatriculare, marcă, model, an, km actuali, status, `company_id`
-- [ ] Migrație
-- [ ] `GET /vehicles` — listă paginată + filtrare (status, marcă)
-- [ ] `GET /vehicles/{id}` — detalii vehicul
-- [ ] `POST /vehicles` — creare (admin/manager)
-- [ ] `PUT /vehicles/{id}` — editare
-- [ ] `DELETE /vehicles/{id}` — soft delete (câmp `deleted_at`)
-- [ ] Validări Pydantic: număr înmatriculare unic per companie, an valid
-- [ ] Teste CRUD + permisiuni
+- [x] Model `Vehicle`: număr înmatriculare, marcă, model, an, km actuali, status, `company_id`
+- [x] Migrație
+- [x] `GET /vehicles` — listă paginată + filtrare (status, marcă)
+- [x] `GET /vehicles/{id}` — detalii vehicul
+- [x] `POST /vehicles` — creare (admin/manager)
+- [x] `PUT /vehicles/{id}` — editare
+- [x] `DELETE /vehicles/{id}` — soft delete (câmp `deleted_at`)
+- [x] Validări Pydantic: număr înmatriculare unic per companie, an valid
+- [x] Teste CRUD + permisiuni
 
 ### Frontend
-- [ ] Pagină `/dashboard/vehicles` — tabel cu vehicule, filtre, paginare
-- [ ] Modal/pagină `Vehicul nou`
-- [ ] Pagină `/dashboard/vehicles/[id]` — detalii vehicul
-- [ ] Status badge colorat (activ, în reparație, retras)
-- [ ] Căutare după număr sau marcă
+- [x] Pagină `/dashboard/vehicles` — tabel cu vehicule, filtre, paginare
+- [x] Modal/pagină `Vehicul nou`
+- [x] Pagină `/dashboard/vehicles/[id]` — detalii vehicul
+- [x] Status badge colorat (activ, în reparație, retras)
+- [x] Căutare după număr sau marcă
 
-**Criteriu de done:** un manager poate adăuga, edita și vedea vehiculele companiei sale.
+**Criteriu de done:** un manager poate adăuga, edita și vedea vehiculele companiei sale. ✅
 
 ---
 
@@ -326,7 +326,7 @@
 |-------|-----------|--------|--------|
 | 0 | Fundație & Setup | 1 săpt. | `[x]` |
 | 1 | Autentificare & Multi-tenant | 2 săpt. | `[x]` |
-| 2 | Vehicule | 2 săpt. | `[ ]` |
+| 2 | Vehicule | 2 săpt. | `[x]` |
 | 3 | Șoferi | 1 săpt. | `[ ]` |
 | 4 | Documente & Notificări | 2 săpt. | `[ ]` |
 | 5 | Alimentări & Consum | 1 săpt. | `[ ]` |
