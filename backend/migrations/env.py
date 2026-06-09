@@ -13,6 +13,7 @@ from app.models.company import Company  # noqa: F401
 from app.models.document import Document  # noqa: F401
 from app.models.driver import Driver  # noqa: F401
 from app.models.fuel_entry import FuelEntry  # noqa: F401
+from app.models.incident import Incident  # noqa: F401
 from app.models.maintenance import Maintenance  # noqa: F401
 from app.models.notification import Notification  # noqa: F401
 from app.models.user import User  # noqa: F401

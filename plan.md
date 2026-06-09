@@ -206,18 +206,18 @@
 **Obiectiv:** înregistrare și urmărire incidente/accidente.
 
 ### Backend
-- [ ] Model `Incident`: vehicul FK, șofer FK, dată, tip, descriere, cost estimat, status, documente atașate
-- [ ] CRUD `/incidents`
-- [ ] Filtrare per vehicul, șofer, status, perioadă
-- [ ] Teste
+- [x] Model `Incident`: vehicul FK, șofer FK, dată, tip, descriere, cost estimat, status, documente atașate
+- [x] CRUD `/incidents`
+- [x] Filtrare per vehicul, șofer, status, perioadă
+- [x] Teste
 
 ### Frontend
-- [ ] Pagină `/dashboard/incidents`
-- [ ] Formular incident nou cu upload foto/document
-- [ ] Status badge (deschis / în investigație / rezolvat)
-- [ ] Filtre și căutare
+- [x] Pagină `/dashboard/incidents`
+- [x] Formular incident nou cu upload foto/document
+- [x] Status badge (deschis / în investigație / rezolvat)
+- [x] Filtre și căutare
 
-**Criteriu de done:** un incident poate fi înregistrat, urmărit și marcat ca rezolvat.
+**Criteriu de done:** un incident poate fi înregistrat, urmărit și marcat ca rezolvat. ✅
 
 ---
 
@@ -331,7 +331,7 @@
 | 4 | Documente & Notificări | 2 săpt. | `[x]` |
 | 5 | Alimentări & Consum | 1 săpt. | `[x]` |
 | 6 | Revizii & Mentenanță | 1 săpt. | `[x]` |
-| 7 | Incidente | 1 săpt. | `[ ]` |
+| 7 | Incidente | 1 săpt. | `[x]` |
 | 8 | Dashboard & Rapoarte PDF | 1 săpt. | `[ ]` |
 | 9 | Securitate & Calitate | 1 săpt. | `[ ]` |
 | 10 | Deployment & CI/CD | 1 săpt. | `[ ]` |
