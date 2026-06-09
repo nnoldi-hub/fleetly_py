@@ -185,19 +185,19 @@
 **Obiectiv:** programare și urmărire revizii, alerte la depășire interval.
 
 ### Backend
-- [ ] Model `Maintenance`: vehicul FK, tip revizie, dată efectuată, km la revizie, dată/km viitoare, cost, service
-- [ ] CRUD `/vehicles/{id}/maintenance`
-- [ ] Worker Celery: alertă dacă km actuali depășesc km planificați pentru revizie
-- [ ] Endpoint `GET /vehicles/{id}/maintenance/next` — următoarea revizie planificată
-- [ ] Teste
+- [x] Model `Maintenance`: vehicul FK, tip revizie, dată efectuată, km la revizie, dată/km viitoare, cost, service
+- [x] CRUD `/vehicles/{id}/maintenance`
+- [x] Worker Celery: alertă dacă km actuali depășesc km planificați pentru revizie
+- [x] Endpoint `GET /vehicles/{id}/maintenance/next` — următoarea revizie planificată
+- [x] Teste
 
 ### Frontend
-- [ ] Secțiune "Revizii" în pagina vehiculului
-- [ ] Timeline revizii efectuate
-- [ ] Card "Următoarea revizie" cu progress bar (km parcurși / km la revizie)
-- [ ] Alertă vizuală dacă revizia e depășită
+- [x] Secțiune "Revizii" în pagina vehiculului
+- [x] Timeline revizii efectuate
+- [x] Card "Următoarea revizie" cu progress bar (km parcurși / km la revizie)
+- [x] Alertă vizuală dacă revizia e depășită
 
-**Criteriu de done:** sistemul avertizează automat când un vehicul trebuie dus la revizie.
+**Criteriu de done:** sistemul avertizează automat când un vehicul trebuie dus la revizie. ✅
 
 ---
 
@@ -330,7 +330,7 @@
 | 3 | Șoferi | 1 săpt. | `[x]` |
 | 4 | Documente & Notificări | 2 săpt. | `[x]` |
 | 5 | Alimentări & Consum | 1 săpt. | `[x]` |
-| 6 | Revizii & Mentenanță | 1 săpt. | `[ ]` |
+| 6 | Revizii & Mentenanță | 1 săpt. | `[x]` |
 | 7 | Incidente | 1 săpt. | `[ ]` |
 | 8 | Dashboard & Rapoarte PDF | 1 săpt. | `[ ]` |
 | 9 | Securitate & Calitate | 1 săpt. | `[ ]` |

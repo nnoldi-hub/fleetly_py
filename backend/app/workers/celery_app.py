@@ -18,10 +18,14 @@ celery_app.conf.update(
     beat_schedule={
         "check-document-expiries-daily": {
             "task": "check_document_expiries",
-            "schedule": 86400,  # 24h
+            "schedule": 86400,
         },
         "check-license-expiries-daily": {
             "task": "check_license_expiries",
+            "schedule": 86400,
+        },
+        "check-maintenance-overdue-daily": {
+            "task": "check_maintenance_overdue",
             "schedule": 86400,
         },
     },

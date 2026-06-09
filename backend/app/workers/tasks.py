@@ -144,3 +144,92 @@ async def _check_license_expiries_async() -> dict:
 
     logger.info("task.license_expiries", created=created)
     return {"notifications_created": created}
+
+
+@celery_app.task(name="check_maintenance_overdue")
+def check_maintenance_overdue() -> dict:
+    """Alertă zilnică dacă km actuali depășesc km planificați pentru revizie."""
+    return asyncio.run(_check_maintenance_overdue_async())
+
+
+async def _check_maintenance_overdue_async() -> dict:
+    from sqlalchemy import select
+    from app.core.database import AsyncSessionLocal
+    from app.models.maintenance import Maintenance
+    from app.models.notification import Notification, NotificationType
+    from app.models.user import User
+    from app.models.vehicle import Vehicle
+    from app.services.email_service import send_email
+    from datetime import date
+
+    today = date.today()
+    created = 0
+
+    async with AsyncSessionLocal() as db:
+        # Revizii cu next_km depășit
+        result = await db.execute(
+            select(Maintenance, Vehicle)
+            .join(Vehicle, Maintenance.vehicle_id == Vehicle.id)
+            .where(
+                Maintenance.next_km.isnot(None),
+                Vehicle.current_km > Maintenance.next_km,
+                Vehicle.deleted_at.is_(None),
+            )
+        )
+        for rec, vehicle in result.all():
+            km_over = vehicle.current_km - rec.next_km
+            title = f"Revizie depășită: {rec.maintenance_type.value} — {vehicle.plate_number}"
+            msg = (
+                f"Vehiculul <b>{vehicle.plate_number}</b> a depășit cu <b>{km_over} km</b> "
+                f"intervalul pentru revizia <b>{rec.maintenance_type.value}</b>. "
+                f"Planificat la {rec.next_km} km, actual: {vehicle.current_km} km."
+            )
+            db.add(Notification(
+                company_id=rec.company_id,
+                notif_type=NotificationType.DOCUMENT_EXPIRY,
+                title=title,
+                message=msg,
+            ))
+            created += 1
+
+            admins = (await db.execute(
+                select(User).where(
+                    User.company_id == rec.company_id,
+                    User.is_active == True,  # noqa: E712
+                    User.role.in_(["admin", "manager"]),
+                )
+            )).scalars().all()
+            for admin in admins:
+                if admin.email:
+                    await send_email(admin.email, f"[Fleetly] {title}", title, msg)
+
+        # Revizii cu next_date depășit
+        result2 = await db.execute(
+            select(Maintenance, Vehicle)
+            .join(Vehicle, Maintenance.vehicle_id == Vehicle.id)
+            .where(
+                Maintenance.next_date.isnot(None),
+                Maintenance.next_date < today,
+                Vehicle.deleted_at.is_(None),
+            )
+        )
+        for rec, vehicle in result2.all():
+            days_over = (today - rec.next_date).days
+            title = f"Revizie întârziată: {rec.maintenance_type.value} — {vehicle.plate_number}"
+            msg = (
+                f"Revizia <b>{rec.maintenance_type.value}</b> a vehiculului "
+                f"<b>{vehicle.plate_number}</b> era planificată pe "
+                f"{rec.next_date.strftime('%d.%m.%Y')} (acum {days_over} zile în urmă)."
+            )
+            db.add(Notification(
+                company_id=rec.company_id,
+                notif_type=NotificationType.DOCUMENT_EXPIRY,
+                title=title,
+                message=msg,
+            ))
+            created += 1
+
+        await db.commit()
+
+    logger.info("task.maintenance_overdue", created=created)
+    return {"notifications_created": created}

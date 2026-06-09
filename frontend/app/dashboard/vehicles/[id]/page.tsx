@@ -10,6 +10,7 @@ import { FUEL_LABELS, type Vehicle } from "@/lib/types/vehicle";
 import { ApiError } from "@/lib/api-client";
 import { DocumentsSection } from "@/components/documents/documents-section";
 import { FuelSection } from "@/components/fuel/fuel-section";
+import { MaintenanceSection } from "@/components/maintenance/maintenance-section";
 
 export default function VehicleDetailPage() {
   const params = useParams();
@@ -157,6 +158,7 @@ export default function VehicleDetailPage() {
 
       <DocumentsSection entityType="vehicle" entityId={vehicle.id} />
       <FuelSection vehicleId={vehicle.id} fuelType={vehicle.fuel_type} />
+      <MaintenanceSection vehicleId={vehicle.id} currentKm={vehicle.current_km} />
     </div>
   );
 }
