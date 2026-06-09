@@ -8,9 +8,9 @@ from sqlalchemy.ext.asyncio import async_engine_from_config
 from app.core.config import settings
 from app.core.database import Base
 
-# Importuri modele — adaugă toate modelele aici pe măsură ce le creezi
-# from app.models.company import Company
-# from app.models.user import User
+# Importuri modele — Alembic le descoperă prin Base.metadata
+from app.models.company import Company  # noqa: F401
+from app.models.user import User  # noqa: F401
 
 config = context.config
 config.set_main_option("sqlalchemy.url", settings.DATABASE_URL)

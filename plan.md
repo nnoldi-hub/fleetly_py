@@ -18,14 +18,14 @@
 **Obiectiv:** mediu de lucru funcțional, repo structurat, baze de date pornite.
 
 ### Infrastructură locală
-- [ ] Creare repo Git cu structura monorepo (`/backend`, `/frontend`, `/infra`)
-- [ ] `docker-compose.yml` cu: PostgreSQL, Redis, RabbitMQ
-- [ ] Variabile de mediu `.env` cu template `.env.example`
-- [ ] Makefile cu comenzi: `make dev`, `make test`, `make migrate`
+- [x] Creare repo Git cu structura monorepo (`/backend`, `/frontend`, `/infra`)
+- [x] `docker-compose.yml` cu: PostgreSQL, Redis, RabbitMQ
+- [x] Variabile de mediu `.env` cu template `.env.example`
+- [x] Makefile cu comenzi: `make dev`, `make test`, `make migrate`
 
 ### Backend — schelet
-- [ ] Proiect FastAPI inițial cu `pyproject.toml` (poetry sau uv)
-- [ ] Structura de foldere:
+- [x] Proiect FastAPI inițial cu `pyproject.toml` (poetry sau uv)
+- [x] Structura de foldere:
   ```
   backend/
   ├── app/
@@ -38,13 +38,13 @@
   ├── migrations/        # Alembic
   └── tests/
   ```
-- [ ] Configurare Alembic + migrație inițială
-- [ ] Health check endpoint `GET /api/v1/health`
-- [ ] Logging structurat (structlog sau standard logging cu JSON formatter)
+- [x] Configurare Alembic + migrație inițială
+- [x] Health check endpoint `GET /api/v1/health`
+- [x] Logging structurat (structlog sau standard logging cu JSON formatter)
 
 ### Frontend — schelet
-- [ ] Proiect Next.js 15 cu App Router, Tailwind CSS, TypeScript
-- [ ] Structura de foldere:
+- [x] Proiect Next.js 15 cu App Router, Tailwind CSS, TypeScript
+- [x] Structura de foldere:
   ```
   frontend/
   ├── app/
@@ -52,9 +52,9 @@
   ├── lib/              # api client, utils
   └── hooks/
   ```
-- [ ] Pagină placeholder `/dashboard`
+- [x] Pagină placeholder `/dashboard`
 
-**Criteriu de done:** `make dev` pornește toate serviciile, `/health` returnează 200, frontend-ul se încarcă pe `localhost:3000`.
+**Criteriu de done:** `make dev` pornește toate serviciile, `/health` returnează 200, frontend-ul se încarcă pe `localhost:3000`. ✅
 
 ---
 
@@ -63,26 +63,26 @@
 **Obiectiv:** utilizatorii se pot înregistra, autentifica, aparțin unei companii izolate.
 
 ### Backend
-- [ ] Model `Company` (tenant) + model `User` cu `company_id`
-- [ ] Migrație baze de date pentru `companies` și `users`
-- [ ] `POST /auth/register` — înregistrare companie + admin
-- [ ] `POST /auth/login` — returnează JWT access token (15 min) + refresh token (7 zile)
-- [ ] `POST /auth/refresh` — reînnoire token
-- [ ] `POST /auth/logout` — invalidare refresh token (Redis blacklist)
-- [ ] Middleware de autentificare — injectează `current_user` și `current_company`
-- [ ] Role-based access: `admin`, `manager`, `driver` (decorator `require_role`)
-- [ ] Rate limiting pe `/auth/*` (Redis + slowapi): max 5 req/min per IP
-- [ ] Row-level isolation: toate query-urile filtrează automat după `company_id`
-- [ ] Teste: register, login, token refresh, acces cross-tenant blocat
+- [x] Model `Company` (tenant) + model `User` cu `company_id`
+- [x] Migrație baze de date pentru `companies` și `users`
+- [x] `POST /auth/register` — înregistrare companie + admin
+- [x] `POST /auth/login` — returnează JWT access token (15 min) + refresh token (7 zile)
+- [x] `POST /auth/refresh` — reînnoire token
+- [x] `POST /auth/logout` — invalidare refresh token (Redis blacklist)
+- [x] Middleware de autentificare — injectează `current_user` și `current_company`
+- [x] Role-based access: `admin`, `manager`, `driver` (decorator `require_role`)
+- [x] Rate limiting pe `/auth/*` (Redis + slowapi): max 5 req/min per IP
+- [x] Row-level isolation: toate query-urile filtrează automat după `company_id`
+- [x] Teste: register, login, token refresh, acces cross-tenant blocat
 
 ### Frontend
-- [ ] Pagini `/login` și `/register` (form cu validare client-side)
-- [ ] Integrare API auth cu cookie httpOnly pentru refresh token
-- [ ] Middleware Next.js pentru rute protejate → redirect la `/login`
-- [ ] Context `useAuth()` cu user + company curent
-- [ ] Layout autentificat cu sidebar
+- [x] Pagini `/login` și `/register` (form cu validare client-side)
+- [x] Integrare API auth cu cookie httpOnly pentru refresh token
+- [x] Middleware Next.js pentru rute protejate → redirect la `/login`
+- [x] Context `useAuth()` cu user + company curent
+- [x] Layout autentificat cu sidebar
 
-**Criteriu de done:** un utilizator se poate înregistra, loga, iar datele sale sunt complet izolate de altă companie.
+**Criteriu de done:** un utilizator se poate înregistra, loga, iar datele sale sunt complet izolate de altă companie. ✅
 
 ---
 
@@ -324,8 +324,8 @@
 
 | Etapă | Descriere | Durată | Status |
 |-------|-----------|--------|--------|
-| 0 | Fundație & Setup | 1 săpt. | `[~]` |
-| 1 | Autentificare & Multi-tenant | 2 săpt. | `[ ]` |
+| 0 | Fundație & Setup | 1 săpt. | `[x]` |
+| 1 | Autentificare & Multi-tenant | 2 săpt. | `[x]` |
 | 2 | Vehicule | 2 săpt. | `[ ]` |
 | 3 | Șoferi | 1 săpt. | `[ ]` |
 | 4 | Documente & Notificări | 2 săpt. | `[ ]` |
@@ -353,3 +353,60 @@
 MVP lansat → 11 → 12
 ```
 
+
+
+1. Adaugă un modul de “Activity Log” global
+Ai audit log, dar un activity log vizibil în UI ajută enorm:
+
+cine a adăugat un vehicul
+
+cine a șters un document
+
+cine a modificat km
+
+Este util pentru companii și crește încrederea.
+
+2. Adaugă un modul de “Tasks / Reminders”
+Fleetly poate deveni și mai util dacă permite:
+
+sarcini pentru șoferi
+
+sarcini pentru manageri
+
+checklist-uri pentru revizii
+
+Nu e obligatoriu, dar e un diferențiator.
+
+3. Adaugă Webhooks pentru integrări viitoare
+Chiar dacă nu le implementezi acum:
+
+webhook “document expirat”
+
+webhook “incident nou”
+
+webhook “alimentare nouă”
+
+Asta permite integrarea cu ERP, CRM, contabilitate.
+
+4. Adaugă un modul de “Import CSV”
+Companiile au deja date.
+Un import simplu:
+
+vehicule
+
+șoferi
+
+alimentări
+
+Crește adoptarea.
+
+5. Adaugă un modul de “Mobile App Ready API”
+Nu trebuie să faci aplicația acum, dar:
+
+endpoint-uri optimizate pentru mobil
+
+token device
+
+push notifications
+
+Te pregătește pentru aplicația mobilă.

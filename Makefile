@@ -38,6 +38,9 @@ test: ## Rulează testele backend
 test-fast: ## Rulează testele fără coverage (mai rapid)
 	docker compose exec backend pytest tests/ -v
 
+create-test-db: ## Creează baza de date de test PostgreSQL
+	docker compose exec postgres createdb -U fleetly fleetly_test 2>/dev/null || echo "DB deja există"
+
 lint: ## Verifică codul (ruff + mypy)
 	docker compose exec backend ruff check app/
 	docker compose exec backend mypy app/
