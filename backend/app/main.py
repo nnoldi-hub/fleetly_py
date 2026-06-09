@@ -12,11 +12,13 @@ from app.core.limiter import limiter
 from app.core.logging import setup_logging
 from app.core.redis_client import close_redis
 from app.core.security_headers import SecurityHeadersMiddleware
+from app.core.sentry import init_sentry
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     setup_logging(debug=settings.DEBUG)
+    init_sentry(dsn=settings.SENTRY_DSN, environment=settings.APP_ENV)
     yield
     await close_redis()
 

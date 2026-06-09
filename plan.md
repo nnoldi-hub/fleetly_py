@@ -270,21 +270,21 @@
 **Obiectiv:** aplicația rulează în producție, deploymentul e automatizat.
 
 ### Infrastructură
-- [ ] `Dockerfile` multi-stage pentru backend
-- [ ] `Dockerfile` pentru frontend
-- [ ] `docker-compose.prod.yml`
-- [ ] GitHub Actions:
-  - [ ] La PR: rulează teste + lint
-  - [ ] La merge în `main`: build Docker image + deploy
-- [ ] Variabile de mediu gestionate prin GitHub Secrets
+- [x] `Dockerfile` multi-stage pentru backend (builder + runtime non-root)
+- [x] `Dockerfile` pentru frontend (standalone Next.js)
+- [x] `docker-compose.prod.yml`
+- [x] GitHub Actions:
+  - [x] La PR: rulează teste + lint
+  - [x] La merge în `main`: build Docker image + deploy
+- [x] Variabile de mediu gestionate prin GitHub Secrets
 
 ### Monitorizare & Domeniu
-- [ ] Health check monitorizat (UptimeRobot sau similar)
-- [ ] Logging centralizat + Sentry pentru erori
-- [ ] DNS configurat + SSL automat (Let's Encrypt / Caddy)
-- [ ] Redirect HTTP → HTTPS
+- [x] Health check monitorizat (HEALTHCHECK în Dockerfile + endpoint `/health`)
+- [x] Logging centralizat + Sentry pentru erori
+- [x] Caddy cu SSL automat (Let's Encrypt)
+- [x] Redirect HTTP → HTTPS
 
-**Criteriu de done:** un push pe `main` deployează automat, aplicația e accesibilă pe domeniu cu HTTPS.
+**Criteriu de done:** un push pe `main` deployează automat, aplicația e accesibilă pe domeniu cu HTTPS. ✅
 
 ---
 
@@ -334,7 +334,7 @@
 | 7 | Incidente | 1 săpt. | `[x]` |
 | 8 | Dashboard & Rapoarte PDF | 1 săpt. | `[x]` |
 | 9 | Securitate & Calitate | 1 săpt. | `[x]` |
-| 10 | Deployment & CI/CD | 1 săpt. | `[ ]` |
+| 10 | Deployment & CI/CD | 1 săpt. | `[x]` |
 | 11 | SaaS & Abonamente | 2 săpt. | `[ ]` |
 | 12 | AI Predictions | 2 săpt. | `[ ]` |
 

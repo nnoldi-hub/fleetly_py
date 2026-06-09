@@ -23,6 +23,21 @@ logs: ## Afișează logurile tuturor serviciilor
 logs-backend: ## Afișează logurile backend-ului
 	docker compose logs -f backend
 
+prod-up: ## Pornește în modul producție
+	docker compose -f docker-compose.prod.yml up -d
+
+prod-down: ## Oprește producție
+	docker compose -f docker-compose.prod.yml down
+
+prod-logs: ## Loguri producție
+	docker compose -f docker-compose.prod.yml logs -f
+
+prod-migrate: ## Rulează migrații în producție
+	docker compose -f docker-compose.prod.yml exec backend alembic upgrade head
+
+prod-backup: ## Backup manual PostgreSQL producție
+	docker compose -f docker-compose.prod.yml exec backup /backup_postgres.sh
+
 migrate: ## Rulează toate migrațiile Alembic
 	docker compose exec backend alembic upgrade head
 

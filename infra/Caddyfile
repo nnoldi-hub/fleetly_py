@@ -1,0 +1,36 @@
+# Caddyfile — Reverse proxy cu SSL automat (Let's Encrypt)
+# Înlocuiește fleetly.ro cu domeniul tău real
+
+fleetly.ro {
+    # API backend
+    handle /api/* {
+        reverse_proxy backend:8000
+    }
+
+    # Frontend Next.js
+    handle {
+        reverse_proxy frontend:3000
+    }
+
+    # Security headers (suplimentare față de cele din FastAPI)
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "DENY"
+        Referrer-Policy "strict-origin-when-cross-origin"
+        -Server
+    }
+
+    # Logging
+    log {
+        output file /var/log/caddy/access.log {
+            roll_size 10mb
+            roll_keep 5
+        }
+    }
+}
+
+# Redirect www → apex
+www.fleetly.ro {
+    redir https://fleetly.ro{uri} permanent
+}

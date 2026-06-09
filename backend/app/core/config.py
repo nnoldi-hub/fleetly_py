@@ -35,5 +35,8 @@ class Settings(BaseSettings):
     SMTP_USER: str = ""
     SMTP_PASSWORD: str = ""
 
+    # Sentry (opțional — erori în producție)
+    SENTRY_DSN: str = ""
+
 
 settings = Settings()
