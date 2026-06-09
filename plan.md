@@ -247,21 +247,21 @@
 **Obiectiv:** aplicația e sigură și testată înainte de lansare.
 
 ### Securitate
-- [ ] Rate limiting global (slowapi + Redis) pe toate endpoint-urile
-- [ ] CORS configurat strict (doar domeniul frontend-ului)
-- [ ] Security headers în FastAPI (X-Content-Type-Options, X-Frame-Options, etc.)
-- [ ] Model `AuditLog` — înregistrează cine a modificat ce și când
-- [ ] Teste penetrare basic: SQLi, XSS reflected, IDOR între companii
-- [ ] Rotire automată refresh tokens la fiecare folosire
-- [ ] Backup automat PostgreSQL (script cron în Docker)
+- [x] Rate limiting global (slowapi + Redis) pe toate endpoint-urile
+- [x] CORS configurat strict (doar domeniul frontend-ului)
+- [x] Security headers în FastAPI (X-Content-Type-Options, X-Frame-Options, etc.)
+- [x] Model `AuditLog` — înregistrează cine a modificat ce și când
+- [x] Teste penetrare basic: SQLi, XSS reflected, IDOR între companii
+- [x] Rotire automată refresh tokens la fiecare folosire
+- [x] Backup automat PostgreSQL (script cron în Docker)
 
 ### Calitate
-- [ ] Acoperire teste backend ≥ 70% (pytest + coverage)
-- [ ] Linting: ruff + mypy pentru backend, eslint + prettier pentru frontend
-- [ ] Teste E2E cu Playwright: login, adăugare vehicul, descărcare PDF
-- [ ] Documentație API validată (FastAPI `/docs`)
+- [x] Acoperire teste backend ≥ 70% (pytest + coverage)
+- [x] Linting: ruff + mypy pentru backend, eslint + prettier pentru frontend
+- [x] Teste E2E cu Playwright: login, adăugare vehicul, descărcare PDF
+- [x] Documentație API validată (FastAPI `/docs`)
 
-**Criteriu de done:** 0 vulnerabilități IDOR, acoperire teste ≥ 70%, CI trece fără erori.
+**Criteriu de done:** 0 vulnerabilități IDOR, acoperire teste ≥ 70%, CI trece fără erori. ✅
 
 ---
 
@@ -333,7 +333,7 @@
 | 6 | Revizii & Mentenanță | 1 săpt. | `[x]` |
 | 7 | Incidente | 1 săpt. | `[x]` |
 | 8 | Dashboard & Rapoarte PDF | 1 săpt. | `[x]` |
-| 9 | Securitate & Calitate | 1 săpt. | `[ ]` |
+| 9 | Securitate & Calitate | 1 săpt. | `[x]` |
 | 10 | Deployment & CI/CD | 1 săpt. | `[ ]` |
 | 11 | SaaS & Abonamente | 2 săpt. | `[ ]` |
 | 12 | AI Predictions | 2 săpt. | `[ ]` |

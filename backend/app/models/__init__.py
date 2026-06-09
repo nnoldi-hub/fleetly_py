@@ -1,3 +1,4 @@
+from app.models.audit_log import AuditLog
 from app.models.company import Company
 from app.models.document import Document, DocumentEntityType, DocumentType
 from app.models.driver import Driver, LicenseCategory
@@ -9,6 +10,7 @@ from app.models.user import User, UserRole
 from app.models.vehicle import FuelType, Vehicle, VehicleStatus
 
 __all__ = [
+    "AuditLog",
     "Company", "Document", "DocumentEntityType", "DocumentType",
     "Driver", "FuelEntry",
     "Incident", "IncidentStatus", "IncidentType",
