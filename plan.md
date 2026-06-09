@@ -163,20 +163,20 @@
 **Obiectiv:** înregistrare alimentări, calcul consum automat, grafice.
 
 ### Backend
-- [ ] Model `FuelEntry`: vehicul FK, dată, litri, cost, km la momentul alimentării, tip combustibil
-- [ ] `GET/POST/PUT/DELETE /vehicles/{id}/fuel`
-- [ ] Calcul automat consum (l/100km) între alimentări consecutive
-- [ ] Endpoint `GET /vehicles/{id}/fuel/stats` — consum mediu, total cost, evoluție lunară
-- [ ] Validare: km nu pot fi mai mici decât ultima înregistrare
-- [ ] Teste
+- [x] Model `FuelEntry`: vehicul FK, dată, litri, cost, km la momentul alimentării, tip combustibil
+- [x] `GET/POST/PUT/DELETE /vehicles/{id}/fuel`
+- [x] Calcul automat consum (l/100km) între alimentări consecutive
+- [x] Endpoint `GET /vehicles/{id}/fuel/stats` — consum mediu, total cost, evoluție lunară
+- [x] Validare: km nu pot fi mai mici decât ultima înregistrare
+- [x] Teste
 
 ### Frontend
-- [ ] Secțiune "Alimentări" în pagina vehiculului
-- [ ] Formular adăugare alimentare
-- [ ] Grafic consum lunar (recharts sau chart.js)
-- [ ] Card statistici: consum mediu, cost total luna curentă
+- [x] Secțiune "Alimentări" în pagina vehiculului
+- [x] Formular adăugare alimentare
+- [x] Grafic consum lunar (recharts)
+- [x] Card statistici: consum mediu, cost total luna curentă
 
-**Criteriu de done:** se pot înregistra alimentări și se vede evoluția consumului pe grafic.
+**Criteriu de done:** se pot înregistra alimentări și se vede evoluția consumului pe grafic. ✅
 
 ---
 
@@ -329,7 +329,7 @@
 | 2 | Vehicule | 2 săpt. | `[x]` |
 | 3 | Șoferi | 1 săpt. | `[x]` |
 | 4 | Documente & Notificări | 2 săpt. | `[x]` |
-| 5 | Alimentări & Consum | 1 săpt. | `[ ]` |
+| 5 | Alimentări & Consum | 1 săpt. | `[x]` |
 | 6 | Revizii & Mentenanță | 1 săpt. | `[ ]` |
 | 7 | Incidente | 1 săpt. | `[ ]` |
 | 8 | Dashboard & Rapoarte PDF | 1 săpt. | `[ ]` |

@@ -9,6 +9,7 @@ import { StatusBadge } from "@/components/ui/status-badge";
 import { FUEL_LABELS, type Vehicle } from "@/lib/types/vehicle";
 import { ApiError } from "@/lib/api-client";
 import { DocumentsSection } from "@/components/documents/documents-section";
+import { FuelSection } from "@/components/fuel/fuel-section";
 
 export default function VehicleDetailPage() {
   const params = useParams();
@@ -155,6 +156,7 @@ export default function VehicleDetailPage() {
       </div>
 
       <DocumentsSection entityType="vehicle" entityId={vehicle.id} />
+      <FuelSection vehicleId={vehicle.id} fuelType={vehicle.fuel_type} />
     </div>
   );
 }
