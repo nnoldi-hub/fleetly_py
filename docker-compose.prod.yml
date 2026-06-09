@@ -47,7 +47,7 @@ services:
     # Nu expune portul management în producție
 
   backend:
-    image: ghcr.io/${GITHUB_REPOSITORY}/backend:${IMAGE_TAG:-latest}
+    image: ghcr.io/nnoldi-hub/fleetly_py/backend:${IMAGE_TAG:-latest}
     container_name: fleetly_backend
     restart: always
     env_file: .env
@@ -63,7 +63,7 @@ services:
     # Nu expune port direct — traficul trece prin Caddy
 
   worker:
-    image: ghcr.io/${GITHUB_REPOSITORY}/backend:${IMAGE_TAG:-latest}
+    image: ghcr.io/nnoldi-hub/fleetly_py/worker:${IMAGE_TAG:-latest}
     container_name: fleetly_worker
     restart: always
     env_file: .env
@@ -79,7 +79,7 @@ services:
     command: celery -A app.workers.celery_app worker --loglevel=info -c 2
 
   beat:
-    image: ghcr.io/${GITHUB_REPOSITORY}/backend:${IMAGE_TAG:-latest}
+    image: ghcr.io/nnoldi-hub/fleetly_py/backend:${IMAGE_TAG:-latest}
     container_name: fleetly_beat
     restart: always
     env_file: .env
@@ -91,7 +91,7 @@ services:
     command: celery -A app.workers.celery_app beat --loglevel=info
 
   frontend:
-    image: ghcr.io/${GITHUB_REPOSITORY}/frontend:${IMAGE_TAG:-latest}
+    image: ghcr.io/nnoldi-hub/fleetly_py/frontend:${IMAGE_TAG:-latest}
     container_name: fleetly_frontend
     restart: always
     env_file: .env

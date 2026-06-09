@@ -6,8 +6,8 @@ on:
 
 env:
   REGISTRY: ghcr.io
-  BACKEND_IMAGE: ${{ github.repository }}/backend
-  FRONTEND_IMAGE: ${{ github.repository }}/frontend
+  BACKEND_IMAGE: nnoldi-hub/fleetly_py/backend
+  FRONTEND_IMAGE: nnoldi-hub/fleetly_py/frontend
 
 jobs:
   # ─── Rulăm testele înainte de deploy ────────────────────────────────────
