@@ -10,6 +10,7 @@ from app.core.database import Base
 
 # Importuri modele — Alembic le descoperă prin Base.metadata
 from app.models.company import Company  # noqa: F401
+from app.models.driver import Driver  # noqa: F401
 from app.models.user import User  # noqa: F401
 from app.models.vehicle import Vehicle  # noqa: F401
 

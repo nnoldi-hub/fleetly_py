@@ -117,20 +117,20 @@
 **Obiectiv:** gestionare șoferi, asociere la vehicule.
 
 ### Backend
-- [ ] Model `Driver`: nume, CNP (criptat), telefon, email, permis categorie + expirare, `company_id`
-- [ ] `GET/POST/PUT/DELETE /drivers` — CRUD complet
-- [ ] Asociere șofer–vehicul (câmp `assigned_vehicle_id` sau tabel pivot)
-- [ ] Alertă dacă permisul expiră în < 30 zile (query la list)
-- [ ] Criptare câmp CNP (Fernet sau AES-256)
-- [ ] Teste + validare expirare permis
+- [x] Model `Driver`: nume, CNP (criptat), telefon, email, permis categorie + expirare, `company_id`
+- [x] `GET/POST/PUT/DELETE /drivers` — CRUD complet
+- [x] Asociere șofer–vehicul (câmp `assigned_vehicle_id` sau tabel pivot)
+- [x] Alertă dacă permisul expiră în < 30 zile (query la list)
+- [x] Criptare câmp CNP (Fernet sau AES-256)
+- [x] Teste + validare expirare permis
 
 ### Frontend
-- [ ] Pagină `/dashboard/drivers` — tabel șoferi
-- [ ] Modal adăugare/editare șofer
-- [ ] Badge "Permis expirat" / "Expiră curând"
-- [ ] Asociere vehicul din interfață
+- [x] Pagină `/dashboard/drivers` — tabel șoferi
+- [x] Modal adăugare/editare șofer
+- [x] Badge "Permis expirat" / "Expiră curând"
+- [x] Asociere vehicul din interfață
 
-**Criteriu de done:** șoferii pot fi adăugați și asociați la vehicule, permisele expirate sunt vizibile.
+**Criteriu de done:** șoferii pot fi adăugați și asociați la vehicule, permisele expirate sunt vizibile. ✅
 
 ---
 
@@ -327,7 +327,7 @@
 | 0 | Fundație & Setup | 1 săpt. | `[x]` |
 | 1 | Autentificare & Multi-tenant | 2 săpt. | `[x]` |
 | 2 | Vehicule | 2 săpt. | `[x]` |
-| 3 | Șoferi | 1 săpt. | `[ ]` |
+| 3 | Șoferi | 1 săpt. | `[x]` |
 | 4 | Documente & Notificări | 2 săpt. | `[ ]` |
 | 5 | Alimentări & Consum | 1 săpt. | `[ ]` |
 | 6 | Revizii & Mentenanță | 1 săpt. | `[ ]` |
